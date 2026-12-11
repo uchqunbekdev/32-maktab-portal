@@ -1,0 +1,424 @@
+
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102d55">
+<title>32-Maktab | Rasmiy yangiliklar portali</title>
+<style>
+:root{--navy:#102d55;--blue:#1d4f91;--gold:#e7bd62;--ink:#17243a;--muted:#64748b;--paper:#f4f7fb;--line:#e4eaf2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,92%);margin:auto}
+header{background:var(--navy);color:white;position:sticky;top:0;z-index:5;box-shadow:0 5px 22px #071a3333}
+.top{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:15px 0}
+.brand{display:flex;align-items:center;gap:12px}
+.crest{width:48px;height:48px;border:2px solid var(--gold);border-radius:14px;display:grid;place-items:center;color:var(--gold);font-size:25px}
+.brand strong{display:block;letter-spacing:.5px}
+.brand small{color:#c8d8ee}
+.nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.nav a{font-size:14px;color:#e7eef8}
+.nav a:hover{color:var(--gold)}
+.menu{display:none;background:transparent;color:white;border:1px solid #ffffff55;border-radius:9px;padding:8px 11px}
+.hero{background:linear-gradient(120deg,#102d55,#1c5796);color:white;padding:62px 0 54px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #ffffff20;border-radius:50%;right:-100px;top:-130px;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff06}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:35px;align-items:center;position:relative;z-index:1}
+.eyebrow{color:var(--gold);font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:12px}
+.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.08;margin:12px 0}
+.hero p{color:#d7e4f4;max-width:590px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.primary{background:var(--gold);color:#17243a}
+.ghost{border:1px solid #ffffff70;color:white;background:#ffffff0c}
+.hero-photo{min-height:260px;border:2px dashed #ffffff80;border-radius:22px;background:#ffffff12;display:grid;place-items:center;text-align:center;padding:25px;color:#e2ebf7}
+.hero-photo input{max-width:220px;margin-top:12px}
+.hero-photo img{width:100%;height:300px;object-fit:cover;border-radius:14px}
+.notice{background:#fff8e9;border:1px solid #f2dfb6;color:#73521a;border-radius:12px;padding:12px 15px;margin:22px auto;font-size:14px}
+section{padding:48px 0}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:22px}
+.section-head h2{margin:0;font-size:28px;color:var(--navy)}
+.section-head p{margin:4px 0 0;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:white;border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 8px 24px #102d5508}
+.card img,.placeholder{width:100%;height:175px;object-fit:cover;background:linear-gradient(135deg,#dce7f4,#f7e9c9);display:grid;place-items:center;color:#45658d;font-size:42px}
+.card-body{padding:17px}
+.tag{display:inline-block;background:#eaf1fa;color:#24538a;border-radius:30px;padding:4px 10px;font-size:12px;font-weight:700}
+.card h3{margin:10px 0 6px;color:var(--navy);font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.empty{background:white;border:1px dashed #b8c7d9;border-radius:16px;padding:30px;text-align:center;color:var(--muted);grid-column:1/-1}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tile{background:white;border:1px solid var(--line);border-radius:16px;padding:20px}
+.tile b{display:block;color:var(--navy);margin:8px 0 3px}
+.tile span{font-size:27px}
+.about{background:#eaf0f8}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.about-box{background:white;border-radius:18px;padding:23px;border:1px solid var(--line)}
+.about-box h3{color:var(--navy);margin-top:0}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.contact{background:white;border:1px solid var(--line);border-radius:17px;padding:22px}
+.contact a{color:#1d5796;font-weight:700}
+.contact small{display:block;color:var(--muted);margin-top:6px}
+footer{background:#0b2140;color:#d5e1f0;padding:28px 0;text-align:center}
+footer small{color:#9fb3ce}
+.admin-fab{position:fixed;right:18px;bottom:18px;z-index:8;border-radius:50px;background:var(--gold);color:#1b2b42;border:0;padding:13px 17px;font-weight:800;box-shadow:0 8px 25px #071a3340;cursor:pointer}
+.modal{display:none;position:fixed;inset:0;background:#071629b8;z-index:10;padding:20px;overflow:auto}
+.modal.open{display:block}
+.panel{max-width:680px;background:white;margin:35px auto;border-radius:20px;padding:24px;box-shadow:0 20px 60px #0004}
+.panel h2{margin-top:0;color:var(--navy)}
+.field{display:grid;gap:6px;margin:12px 0}
+.field label{font-size:13px;font-weight:700;color:#34445c}
+.field input,.field textarea,.field select{width:100%;border:1px solid #ccd7e5;border-radius:10px;padding:11px;font:inherit}
+.field textarea{min-height:95px;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1}
+.admin-list{margin-top:20px;border-top:1px solid var(--line);padding-top:12px}
+.muted{color:var(--muted);font-size:13px}
+.danger{background:#fce8e8;color:#9c2424}
+.close{float:right;background:#edf2f8;border:0;border-radius:9px;padding:8px 11px;cursor:pointer}
+@media(max-width:800px){
+.hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
+.cards{grid-template-columns:repeat(2,1fr)}
+.tiles{grid-template-columns:repeat(2,1fr)}
+.nav{display:none;position:absolute;left:0;right:0;top:78px;background:var(--navy);padding:18px 4%;flex-direction:column;align-items:flex-start}
+.nav.show{display:flex}
+.menu{display:block}
+}
+@media(max-width:520px){
+.cards{grid-template-columns:1fr}
+.hero{padding:42px 0}
+.hero-photo{min-height:190px}
+.section-head{align-items:start;flex-direction:column}
+.tiles{gap:9px}
+.tile{padding:14px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="wrap top">
+<a class="brand" href="#home">
+<div class="crest">✦</div>
+<div><strong>32-MAKTAB</strong><small>Rasmiy yangiliklar portali</small></div>
+</a>
+<button class="menu" id="menuBtn">☰ Menyu</button>
+<nav class="nav" id="nav">
+<a href="#home">Bosh sahifa</a>
+<a href="#news">Yangiliklar</a>
+<a href="#gallery">Fotogalereya</a>
+<a href="#achievements">Yutuqlar</a>
+<a href="#events">Tadbirlar</a>
+<a href="#contact">Bog‘lanish</a>
+</nav>
+</div>
+</header>
+
+<main>
+<section class="hero" id="home">
+<div class="wrap hero-grid">
+<div>
+<div class="eyebrow">Namangan viloyati · Yangiqo‘rg‘on tumani</div>
+<h1>32-sonli maktab</h1>
+<h2 style="margin:0;color:#f2cc78;font-size:clamp(19px,2.5vw,27px)">Rasmiy yangiliklar portali</h2>
+<p>Bilim, iste’dod va kelajak sari! Maktabimiz hayoti, yangiliklari, tadbirlari va yutuqlari — barchasi bir sahifada.</p>
+<div class="hero-actions">
+<a class="btn primary" href="#news">Yangiliklarni ko‘rish →</a>
+<button class="btn ghost" id="notifyBtn">♧ Bildirishnomalarni yoqish</button>
+</div>
+</div>
+<div class="hero-photo" id="heroPhoto">
+<div>
+<div style="font-size:42px">🏫</div>
+<b>Bu yerga o‘zingiz maktab rasmini qo‘ying</b><br>
+<small>Rasm tanlang — sahifada ko‘rinadi</small><br>
+<input type="file" id="heroUpload" accept="image/*">
+</div>
+</div>
+</div>
+</section>
+
+<div class="wrap">
+<div class="notice">ℹ️ Bu hozircha HTML demo-sayt. Saytni internetga chiqarish, haqiqiy admin himoyasi va push-bildirishnomalar uchun server hamda qo‘shimcha sozlash kerak bo‘ladi.</div>
+</div>
+
+<section id="news">
+<div class="wrap">
+<div class="section-head">
+<div><h2>So‘nggi yangiliklar</h2><p>Maktabimizdagi eng muhim xabarlar</p></div>
+</div>
+<div class="cards" id="newsCards">
+<div class="empty">Hozircha yangiliklar yo‘q. Admin panel orqali birinchi yangilikni qo‘shing.</div>
+</div>
+</div>
+</section>
+
+<section class="about" id="gallery">
+<div class="wrap">
+<div class="section-head">
+<div><h2>Foto va videolar</h2><p>Maktab hayotidan lavhalar</p></div>
+</div>
+<div class="cards" id="mediaCards">
+<div class="empty">Foto va videolar keyin admin panel orqali joylanadi.</div>
+</div>
+</div>
+</section>
+
+<section id="achievements">
+<div class="wrap">
+<div class="section-head">
+<div><h2>Bizning ustuvor yo‘nalishlar</h2><p>Har kuni bilim va yutuqlar sari</p></div>
+</div>
+<div class="tiles">
+<div class="tile"><span>📚</span><b>Sifatli ta’lim</b><small>Bilim va izlanish</small></div>
+<div class="tile"><span>🏆</span><b>Yutuqlar</b><small>O‘quvchi va ustozlar</small></div>
+<div class="tile"><span>🎨</span><b>Ijodkorlik</b><small>Iste’dod va tashabbus</small></div>
+<div class="tile"><span>🤝</span><b>Hamkorlik</b><small>Birgalikda rivojlanish</small></div>
+</div>
+</div>
+</section>
+
+<section class="about" id="events">
+<div class="wrap about-grid">
+<div class="about-box">
+<h3>📅 Maktab tadbirlari</h3>
+<p>Bayramlar, uchrashuvlar, musobaqalar va boshqa tadbirlar haqidagi e’lonlar shu yerda beriladi.</p>
+</div>
+<div class="about-box">
+<h3>🌟 Bizning maqsadimiz</h3>
+<p>32-maktab hayotini keng yoritish, o‘quvchilar yutuqlarini namoyish etish va maktab yangiliklarini hamma uchun qulay yetkazish.</p>
+</div>
+</div>
+</section>
+
+<section id="contact">
+<div class="wrap">
+<div class="section-head">
+<div><h2>Bog‘lanish</h2><p>Rasmiy sahifamiz va aloqa ma’lumotlari</p></div>
+</div>
+<div class="contact-grid">
+<div class="contact">
+<b>📸 Instagram</b>
+<p><a href="https://instagram.com/moxirjanovv_63" target="_blank" rel="noopener">@moxirjanovv_63</a></p>
+<small>Profil nomi: Mokhirjonov_o12</small>
+</div>
+<div class="contact">
+<b>☎️ Telefon</b>
+<p>Rasmiy aloqa raqami</p>
+<small>Bu yerga maktab tasdiqlagan telefon raqamini kiriting. Shaxsiy raqamni ommaga chiqarishdan oldin ruxsat oling.</small>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<b>32-MAKTAB · RASMIY YANGILIKLAR PORTALI</b><br>
+<small>Namangan viloyati, Yangiqo‘rg‘on tumani · © 2026</small>
+</div>
+</footer>
+
+<button class="admin-fab" id="adminBtn">🔐 Admin panel</button>
+
+<div class="modal" id="adminModal">
+<div class="panel">
+<button class="close" id="closeModal">✕</button>
+<h2>🔐 Admin panel</h2>
+<p class="muted">Demo rejim: bu parol faqat shu brauzerda ishlaydi. Haqiqiy saytda admin kirishi server orqali himoyalanishi kerak.</p>
+
+<div id="loginArea">
+<div class="field">
+<label>Admin parolini yarating yoki kiriting</label>
+<input id="adminPass" type="password" placeholder="Parol">
+</div>
+<button class="btn primary" id="loginBtn">Kirish</button>
+<p class="muted">Birinchi kirishda parol yaratiladi. Uni boshqalar bilan ulashmang.</p>
+</div>
+
+<div id="editorArea" hidden>
+<div class="field">
+<label>Yangilik sarlavhasi</label>
+<input id="postTitle" placeholder="Masalan: Maktabimizda bayram tadbiri">
+</div>
+<div class="field">
+<label>Yangilik matni</label>
+<textarea id="postText" placeholder="Yangilik haqida yozing..."></textarea>
+</div>
+<div class="field">
+<label>Rasm yoki video (100 MB gacha; faqat shu brauzerda saqlanadi)</label>
+<input id="postMedia" type="file" accept="image/*,video/*">
+</div>
+<button class="btn primary" id="addPost">＋ Yangilikni joylash</button>
+<div class="admin-list">
+<b>Joylangan yangiliklar</b>
+<div id="manageList" class="muted">Hozircha yo‘q.</div>
+</div>
+<button class="btn danger" id="logoutBtn" style="margin-top:16px">Chiqish</button>
+</div>
+</div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+
+$('menuBtn').onclick=()=>$('nav').classList.toggle('show');
+$('nav').querySelectorAll('a').forEach(a=>a.onclick=()=>$('nav').classList.remove('show'));
+
+$('heroUpload').addEventListener('change',e=>{
+const f=e.target.files[0];
+if(!f)return;
+const u=URL.createObjectURL(f);
+$('heroPhoto').innerHTML=`<img src="${u}" alt="Maktab rasmi">`;
+});
+
+const DB_NAME='school32_media_db', STORE='posts';
+
+function openDB(){
+return new Promise((resolve,reject)=>{
+const req=indexedDB.open(DB_NAME,1);
+req.onupgradeneeded=()=>req.result.createObjectStore(STORE,{keyPath:'id',autoIncrement:true});
+req.onsuccess=()=>resolve(req.result);
+req.onerror=()=>reject(req.error);
+});
+}
+
+async function getPosts(){
+const db=await openDB();
+return new Promise((resolve,reject)=>{
+const q=db.transaction(STORE).objectStore(STORE).getAll();
+q.onsuccess=()=>resolve(q.result.sort((a,b)=>b.id-a.id));
+q.onerror=()=>reject(q.error);
+});
+}
+
+async function putPost(p){
+const db=await openDB();
+return new Promise((resolve,reject)=>{
+const q=db.transaction(STORE,'readwrite').objectStore(STORE).add(p);
+q.onsuccess=()=>resolve();
+q.onerror=()=>reject(q.error);
+});
+}
+
+async function removePost(id){
+const db=await openDB();
+return new Promise((resolve,reject)=>{
+const q=db.transaction(STORE,'readwrite').objectStore(STORE).delete(id);
+q.onsuccess=()=>resolve();
+q.onerror=()=>reject(q.error);
+});
+}
+
+let posts=[];
+
+function render(){
+$('newsCards').innerHTML=posts.length?posts.map((p,i)=>`
+<article class="card">
+${p.media?(p.mediaType.startsWith('video')?`<video controls style="width:100%;height:175px;object-fit:cover"><source src="${p.media}"></video>`:`<img src="${p.media}" alt="">`):'<div class="placeholder">📰</div>'}
+<div class="card-body">
+<span class="tag">MAKTAB YANGILIGI</span>
+<h3>${esc(p.title)}</h3>
+<p>${esc(p.text)}</p>
+<small class="muted">${p.date}</small>
+</div>
+</article>`).join(''):'<div class="empty">Hozircha yangiliklar yo‘q. Admin panel orqali birinchi yangilikni qo‘shing.</div>';
+
+$('mediaCards').innerHTML=posts.some(p=>p.media)?posts.filter(p=>p.media).map(p=>`
+<article class="card">
+${p.mediaType.startsWith('video')?`<video controls style="width:100%;height:175px;object-fit:cover"><source src="${p.media}"></video>`:`<img src="${p.media}" alt="">`}
+<div class="card-body"><b>${esc(p.title)}</b></div>
+</article>`).join(''):'<div class="empty">Foto va videolar keyin admin panel orqali joylanadi.</div>';
+
+$('manageList').innerHTML=posts.length?posts.map((p,i)=>`
+<p>${esc(p.title)} <button class="btn danger" style="padding:5px 9px" onclick="deletePost(${p.id})">O‘chirish</button></p>`).join(''):'Hozircha yo‘q.';
+}
+
+function esc(s){
+return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+window.deletePost=async id=>{
+await removePost(id);
+posts=await getPosts();
+render();
+};
+
+$('adminBtn').onclick=()=>$('adminModal').classList.add('open');
+$('closeModal').onclick=()=>$('adminModal').classList.remove('open');
+
+$('loginBtn').onclick=()=>{
+const v=$('adminPass').value;
+if(v.length<8){alert('Parol kamida 8 ta belgidan iborat bo‘lsin.');return;}
+let saved=localStorage.getItem('school32_demo_pass');
+if(!saved){
+localStorage.setItem('school32_demo_pass',v);
+saved=v;
+alert('Demo parol yaratildi.');
+}
+if(v===saved){
+$('loginArea').hidden=true;
+$('editorArea').hidden=false;
+}else alert('Parol noto‘g‘ri.');
+};
+
+$('logoutBtn').onclick=()=>{
+$('editorArea').hidden=true;
+$('loginArea').hidden=false;
+$('adminPass').value='';
+};
+
+$('addPost').onclick=async()=>{
+const title=$('postTitle').value.trim();
+const text=$('postText').value.trim();
+const file=$('postMedia').files[0];
+
+if(!title||!text){
+alert('Sarlavha va matnni kiriting.');
+return;
+}
+
+if(file&&file.size>100*1024*1024){
+alert('Video yoki rasm 100 MB dan katta.');
+return;
+}
+
+try{
+await putPost({
+title,
+text,
+media:file||null,
+mediaType:file?.type||'',
+date:new Date().toLocaleDateString('uz-UZ')
+});
+posts=await getPosts();
+render();
+$('postTitle').value='';
+$('postText').value='';
+$('postMedia').value='';
+alert('Yangilik saqlandi. Bu qurilma va brauzerda ko‘rinadi.');
+}catch(e){
+alert('Brauzer xotirasiga saqlab bo‘lmadi. Boshqa brauzerda yoki yetarli bo‘sh joy bilan urinib ko‘ring.');
+}
+};
+
+$('notifyBtn').onclick=async()=>{
+if(!('Notification'in window)){
+alert('Bu brauzer bildirishnomalarni qo‘llamaydi.');
+return;
+}
+const p=await Notification.requestPermission();
+if(p==='granted')
+new Notification('32-Maktab',{body:'Bildirishnomalar ruxsati yoqildi. Haqiqiy yangilik pushlari server sozlangach ishlaydi.'});
+else alert('Bildirishnomaga ruxsat berilmadi.');
+};
+
+getPosts().then(p=>{
+posts=p;
+render();
+}).catch(()=>render());
+</script>
+</body>
+</html>
